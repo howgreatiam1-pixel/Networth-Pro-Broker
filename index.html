@@ -1731,7 +1731,8 @@ function openImport() {
   if (readOnly()) return;
   $('#dlg').innerHTML = `<div class="dh"><b>Import holdings</b><button class="btn ghost" data-act="close" aria-label="Close">×</button></div>
     <div class="db">
-      <p class="muted sm">Upload a holdings file from your broker, as CSV or Excel (.xlsx). Zerodha (Kite holdings) and Angel One exports work, as do most files with symbol, quantity and average price columns.</p>
+      <p class="muted sm">Upload a holdings file from your broker, as Excel (.xlsx) or CSV. Zerodha (Kite holdings) exports work, as do most files with symbol, quantity and average price columns. Not sure of the layout? Try a sample first:</p>
+      <p class="sm" style="margin:0 0 12px"><a href="samples/zerodha-holdings-sample.xlsx" download>Sample Excel (Zerodha style)</a> · <a href="samples/zerodha-holdings-sample.csv" download>Sample CSV</a> · <a href="samples/generic-holdings-sample.csv" download>Sample CSV (other column names)</a></p>
       <div class="fld"><label>Holdings file</label><input type="file" accept=".csv,.xlsx,.xls,text/csv" data-act="import-file"></div>
       <div id="impMsg" class="sm muted"></div>
       <div id="impPreview" style="margin-top:10px"></div>
@@ -1781,7 +1782,7 @@ function parseHoldings(rows) {
   const headers = rows[hdr].map(norm);
   const col = list => { for (const n of list) { const i = headers.indexOf(n); if (i >= 0) return i; } return -1; };
   const C = { qty: col(QTY), sym: col(SYM), name: col(NAME), isin: col(['isin']), exch: col(['exchange', 'exch']), avg: col(AVG), ltp: col(LTP) };
-  const broker = headers.includes('avg. cost') && headers.includes('cur. val') ? 'Zerodha' : headers.includes('stock name') ? 'Angel One' : 'Broker';
+  const broker = headers.includes('avg. cost') && headers.includes('cur. val') ? 'Zerodha' : 'Broker file';
   const num = v => { const n = parseFloat(String(v ?? '').replace(/[,₹\s]/g, '')); return isFinite(n) ? n : 0; };
   const cell = (r, i) => (i >= 0 ? r[i] : '');
   const items = [];
