@@ -27,6 +27,7 @@ A private, encrypted net worth tracker. It's a static web app with no server and
     proxy/README.md         proxy notes and test links
     proxy/wrangler.toml     optional, for command-line deployment only
     .nojekyll               tells GitHub Pages to serve files as they are
+    samples/                sample holdings files for the import feature
 
 ## 1. Deploy the Worker (Cloudflare, no command line)
 
@@ -82,3 +83,13 @@ Your app will be at `https://<your-username>.github.io/<repo-name>/`.
 - Mutual funds (MFapi.in) cover Indian funds only.
 - Prices come from unofficial public data sources, which can rate-limit or block requests. The app shows the reason on each holding.
 - If you forget the master password, the data can't be recovered. Export encrypted backups regularly from Settings.
+
+## Import sample files
+
+The `samples` folder has test files for **Import holdings** (Assets screen):
+
+- `zerodha-holdings-sample.xlsx`: Excel file with a title row, in Zerodha holdings layout, with stocks, a Sovereign Gold Bond and a mutual fund
+- `zerodha-holdings-sample.csv`: the same data as CSV
+- `generic-holdings-sample.csv`: a simpler file with different column names
+
+The sample values are made up. Delete the imported test holdings before you enter your real portfolio.
