@@ -91,5 +91,6 @@ The `samples` folder has test files for **Import holdings** (Assets screen):
 - `zerodha-holdings-sample.xlsx`: Excel file with a title row, in Zerodha holdings layout, with stocks, a Sovereign Gold Bond and a mutual fund
 - `zerodha-holdings-sample.csv`: the same data as CSV
 - `generic-holdings-sample.csv`: a simpler file with different column names
+- `multi-sheet-sample.xlsx`: a workbook with separate Equity and Mutual Funds sheets, plus a Combined Summary sheet. The import reads every sheet, you tick the sheets to import, and summary sheets are off by default to avoid counting holdings twice
 
 The sample values are made up. Delete the imported test holdings before you enter your real portfolio.
