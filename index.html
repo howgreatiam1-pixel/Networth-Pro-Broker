@@ -782,6 +782,7 @@ function settingsHtml() {
       <div class="fld"><label>Stock price endpoint</label><input id="cfgP" placeholder="https://your-proxy.example/quote/{key}" value="${esc(ep.priceUrl || '')}"></div>
       <div class="fld"><label>Mutual fund NAV endpoint</label><input id="cfgN" placeholder="https://your-proxy.example/nav/{key}" value="${esc(ep.navUrl || '')}"></div>
       <button class="btn" data-act="save-cfg">Save endpoints</button></div>
+    <div class="card"><b>Import holdings</b><p class="muted sm" style="margin:6px 0 12px">Add shares, mutual funds, gold and other holdings from a broker Excel or CSV file. The same import is available on the Assets screen.</p><button class="btn primary" data-act="import-holdings">Import holdings file</button></div>
     <div class="card"><b>Import transactions</b><p class="muted sm" style="margin:6px 0 12px">Adds income and expense entries to Cash flow. To add holdings such as shares, funds or gold, use Import holdings on the Assets screen.</p><div class="fld"><label>Transactions CSV (date, in/out, category, amount, note)</label><input type="file" accept=".csv,text/csv" data-act="import-csv"></div></div>
     <div class="card"><b>Erase device data</b><p class="muted sm" style="margin:6px 0 12px">Removes all profiles and encrypted data stored in this browser.</p><button class="btn danger" data-act="wipe">Erase everything</button></div>
   </div></div>`;
